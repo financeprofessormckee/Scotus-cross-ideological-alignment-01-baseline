@@ -21,7 +21,7 @@ The analysis relies on the **justice-centered dataset** from the Supreme Court D
 
 To replicate:
 
-1. Download the justice-centered dataset from: http://scdb.wustl.edu/index.php
+1. Download the 2025_01 justice-centered citation file in Stata format from: http://scdb.wustl.edu/index.php
 2. Place the dataset file in the root directory of this repository.
 3. Ensure the file name matches: `SCDB_2025_01_justiceCentered_Citation.dta`
    
@@ -30,7 +30,7 @@ The raw dataset is not included in this repository.
 # File Structure
 ```
 code/
-    00_master.do
+    00_masterfile.do
     01_build_pairwise_data.do
     02_conservative_analysis.do
     03_liberal_analysis.do
@@ -45,16 +45,16 @@ output/
 Replication Instructions
 To reproduce all results:
 
-1. Open Stata.
-2. Navigate to the repository root directory.
-3. Run: `00_master.do`
+1. Open Stata 18.
+2. Set Stata’s working directory to the repository root.
+3. Run: `do "code/00_masterfile.do"`
 
 This will:
 
 - Construct pairwise datasets
 - Estimate logistic regression models
 - Generate dot-and-whisker plots
-- Export figures to the `output/figures/ directory
+- Export figures to the `output/figures/` directory
 - Run pairwise comparisons
 
 # Methods Summary
