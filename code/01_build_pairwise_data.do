@@ -34,9 +34,9 @@ rename justice justice1
 rename vote vote1
 
 * create majority and dissent variables
-drop if vote == 8 | vote == .
-gen in_majority = inlist(vote,1,3,4,5) 
-gen in_dissent = inlist(vote,2,7)
+drop if vote1 == 8 | vote1 == .
+gen in_majority = inlist(vote1,1,3,4,5) 
+gen in_dissent = inlist(vote1,2,7)
 
 rename in_majority maj1
 rename in_dissent diss1
@@ -47,7 +47,7 @@ save `temp'
 rename justice1 justice2
 rename maj1 maj2
 rename diss1 diss2
-rename vote vote2
+rename vote1 vote2
 
 joinby caseId using `temp'
 
